@@ -1,0 +1,117 @@
+/* ==========================================================================
+ * Imperial Sapphire & Champagne Gold — Royal Luxury Academic Design System
+ * ========================================================================== */
+
+:root {
+  /* Primary Brand: Imperial Midnight Sapphire */
+  --brand: #132248;
+  --brand-dark: #0a132b;
+  --brand-soft: #eaeff9;
+
+  /* Royal Anchor Ink */
+  --navy: #0e172e;
+  --navy-dark: #070c1a;
+  --navy-soft: #edf1f8;
+
+  /* Royal Burgundy Velvet Accent */
+  --coral: #7a2142;
+  --coral-dark: #58152e;
+  --coral-soft: #f9ebf0;
+
+  /* Royal Sapphire Slate */
+  --teal: #274c8e;
+  --teal-dark: #1a3566;
+  --teal-soft: #e8effc;
+
+  /* Champagne Antique Gold */
+  --gold: #c59333;
+  --gold-bright: #e5be6b;
+  --gold-soft: #fbf4e3;
+
+  /* Alabaster Marble Light Canvas */
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --tint: #f3efe7;
+  --warm: #f7f2e8;
+  --ink: #0f172a;
+  --muted: #58637a;
+  --line: #e4ddd0;
+
+  /* Footer Imperial Velvet */
+  --footer-bg: #080f22;
+  --footer-ink: #f7f4ec;
+  --footer-muted: #adb6cc;
+
+  /* Semantic Status */
+  --success: #186f4c;
+  --success-soft: #e3f4ec;
+  --danger: #9f2238;
+  --danger-soft: #fbe8ec;
+
+  /* Royal Typography */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Luxury Sapphire & Gold Elevation Shadows */
+  --shadow-card:
+    0 10px 30px -10px rgba(14, 23, 46, 0.12),
+    0 4px 12px -4px rgba(197, 147, 51, 0.08);
+  --shadow-elevated:
+    0 26px 56px -14px rgba(14, 23, 46, 0.24),
+    0 10px 24px -6px rgba(197, 147, 51, 0.18);
+  --shadow-offset: 7px 7px 0px rgba(197, 147, 51, 0.26);
+  --shadow-offset-coral: 7px 7px 0px rgba(122, 33, 66, 0.22);
+  --shadow-glow: 0 0 0 1px rgba(197, 147, 51, 0.42), 0 18px 38px -8px rgba(19, 34, 72, 0.22);
+}
+
+:root[data-theme='dark'],
+.dark {
+  --brand: #e5be6b;
+  --brand-dark: #c59333;
+  --brand-soft: #262015;
+
+  --navy: #f5f1e6;
+  --navy-dark: #ffffff;
+  --navy-soft: #17213a;
+
+  --coral: #d86b8f;
+  --coral-dark: #b6486e;
+  --coral-soft: #311521;
+
+  --teal: #6b9eff;
+  --teal-dark: #94b8ff;
+  --teal-soft: #132140;
+
+  --gold: #f0cf80;
+  --gold-bright: #ffe299;
+  --gold-soft: #2a2110;
+
+  --bg: #070b17;
+  --surface: #0e1528;
+  --tint: #131c35;
+  --warm: #161c2e;
+  --ink: #f5f1e6;
+  --muted: #9ca7c2;
+  --line: #232e4d;
+
+  --footer-bg: #040711;
+  --footer-ink: #f5f1e6;
+  --footer-muted: #949eb8;
+
+  --success: #4ade80;
+  --success-soft: #112c1d;
+  --danger: #fb7185;
+  --danger-soft: #361722;
+
+  --shadow-card:
+    0 14px 34px -8px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(229, 190, 107, 0.14);
+  --shadow-elevated:
+    0 28px 60px -12px rgba(0, 0, 0, 0.8),
+    0 0 32px rgba(229, 190, 107, 0.14);
+  --shadow-offset: 7px 7px 0px rgba(229, 190, 107, 0.22);
+  --shadow-offset-coral: 7px 7px 0px rgba(216, 107, 143, 0.24);
+  --shadow-glow: 0 0 0 1px rgba(229, 190, 107, 0.35), 0 18px 42px -8px rgba(229, 190, 107, 0.18);
+}

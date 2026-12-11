@@ -1,0 +1,39 @@
+.panel-shell {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.panel-shell .site-container {
+  max-width: 1440px;
+}
+
+.panel-shell main {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.panel-shell main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .panel-shell .panel-workspace {
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .panel-shell .panel-sidebar {
+    width: 15rem;
+    flex-basis: 15rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .panel-shell .panel-sidebar {
+    width: 15.75rem;
+    flex-basis: 15.75rem;
+  }
+}

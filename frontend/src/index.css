@@ -1,0 +1,430 @@
+@import 'tailwindcss';
+@import './theme/tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Royal Luxury Marble & Glass Surfaces */
+.site-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease;
+}
+
+.site-card-interactive:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-elevated);
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+}
+
+.royal-gold-border {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+  box-shadow: var(--shadow-card);
+}
+
+.royal-gold-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(197, 147, 51, 0.65), rgba(19, 34, 72, 0.12), rgba(229, 190, 107, 0.65));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.offset-shadow-card {
+  background-color: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  box-shadow: var(--shadow-elevated);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease;
+}
+
+.offset-shadow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Subtle Architectural Diamond Lattice */
+.bg-royal-lattice {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(197, 147, 51, 0.16) 1px, transparent 0),
+    linear-gradient(135deg, rgba(19, 34, 72, 0.02) 0%, rgba(197, 147, 51, 0.04) 100%);
+  background-size: 28px 28px, 100% 100%;
+}
+
+.dark .bg-royal-lattice {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(229, 190, 107, 0.12) 1px, transparent 0),
+    linear-gradient(135deg, rgba(229, 190, 107, 0.03) 0%, rgba(19, 34, 72, 0.1) 100%);
+}
+
+/* Marquee & Counter-Marquee */
+.ticker-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeReverse 42s linear infinite;
+}
+
+.animate-marquee-ticker {
+  display: flex;
+  width: max-content;
+  animation: marqueeTicker 44s linear infinite;
+}
+
+@keyframes marqueeTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover,
+.animate-marquee-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Royal Kinetic Keyframes */
+@keyframes curtainSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes clipMaskReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes royalOrbitFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes royalOrbitReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+@keyframes goldParticleDrift {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-90px) translateX(18px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes kenBurnsPan {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-22deg);
+  }
+}
+
+@keyframes pulseBeacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(197, 147, 51, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(197, 147, 51, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(197, 147, 51, 0);
+  }
+}
+
+/* Reveal Item */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px) scale(0.975);
+  filter: blur(5px);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Animated Photo Luxury Treatment */
+.photo-atelier-wrap {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.photo-atelier-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.06) contrast(1.05);
+  transition:
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 600ms ease;
+}
+
+.photo-atelier-wrap.is-kenburns .photo-atelier-img {
+  animation: kenBurnsPan 17s ease-in-out infinite;
+}
+
+.photo-atelier-wrap:hover .photo-atelier-img {
+  transform: scale(1.07) rotate(0.35deg);
+  filter: saturate(1.18) contrast(1.08);
+}
+
+.photo-atelier-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    rgba(19, 34, 72, 0.28) 0%,
+    rgba(19, 34, 72, 0.04) 45%,
+    rgba(197, 147, 51, 0.22) 100%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+.photo-atelier-wrap:hover .photo-atelier-tint {
+  opacity: 0.35;
+}
+
+.photo-atelier-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.photo-atelier-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 240, 198, 0.32),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+}
+
+.photo-atelier-wrap:hover .photo-atelier-sheen::after {
+  animation: shimmerSweep 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.float-badge {
+  animation: royalOrbitFloat 5s ease-in-out infinite;
+}
+
+.float-badge-reverse {
+  animation: royalOrbitReverse 5.6s ease-in-out infinite;
+}
+
+.pulse-beacon {
+  animation: pulseBeacon 2.2s infinite;
+}
+
+.royal-btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.royal-btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 600ms ease;
+}
+
+.royal-btn-shimmer:hover::after {
+  left: 160%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-marquee-ticker,
+  .photo-atelier-wrap.is-kenburns .photo-atelier-img,
+  .float-badge,
+  .float-badge-reverse,
+  .pulse-beacon {
+    animation: none !important;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

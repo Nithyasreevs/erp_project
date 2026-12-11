@@ -1,0 +1,362 @@
+.royal-academics {
+  padding: 84px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.royal-sec-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 36px;
+}
+
+.royal-sec-eyebrow {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dark .royal-sec-eyebrow {
+  color: var(--gold);
+}
+
+.royal-sec-title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.royal-sec-sub {
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.royal-school-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.royal-school-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: all 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royal-school-tab small {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.royal-school-tab.is-active {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  border-color: var(--gold);
+  color: #ffffff;
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-2px);
+}
+
+.dark .royal-school-tab.is-active {
+  color: #080f22;
+}
+
+.royal-school-tab.is-active small {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.dark .royal-school-tab.is-active small {
+  color: #080f22;
+}
+
+.royal-acad-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.royal-course-spotlight {
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+}
+
+.royal-spotlight-photo {
+  height: 270px;
+  width: 100%;
+}
+
+.royal-spotlight-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(8, 15, 34, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 190, 107, 0.5);
+  color: #f5dfaa;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.royal-spotlight-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  animation: curtainSpring 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royal-spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.royal-spotlight-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.royal-spotlight-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.royal-spotlight-desc {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.royal-affiliation-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.royal-uni-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.royal-spotlight-actions {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.royal-spotlight-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #b58225, #e5be6b);
+  color: #080f22;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.royal-spotlight-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.royal-course-selector-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.royal-selector-intro {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.royal-selector-list {
+  display: grid;
+  gap: 12px;
+}
+
+.royal-course-select-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 260ms ease;
+}
+
+.royal-course-select-card:hover {
+  transform: translateX(6px);
+  border-color: var(--gold);
+}
+
+.royal-course-select-card.is-selected {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #ffffff;
+  box-shadow: var(--shadow-offset);
+}
+
+.dark .royal-course-select-card.is-selected {
+  color: #080f22;
+}
+
+.royal-course-index {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.royal-course-select-card.is-selected .royal-course-index {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f5dfaa;
+}
+
+.dark .royal-course-select-card.is-selected .royal-course-index {
+  background: rgba(8, 15, 34, 0.16);
+  color: #080f22;
+}
+
+.royal-course-select-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.royal-course-select-copy strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.royal-course-select-copy span {
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.royal-course-arrow {
+  flex-shrink: 0;
+  transition: transform 220ms ease;
+}
+
+.royal-course-select-card:hover .royal-course-arrow,
+.royal-course-select-card.is-selected .royal-course-arrow {
+  transform: translateX(4px);
+}
+
+.royal-counselling-banner {
+  margin-top: auto;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-offset);
+}
+
+.royal-counselling-banner h4 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.royal-counselling-banner p {
+  font-size: 12.5px;
+  opacity: 0.86;
+}
+
+.royal-counselling-link {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #58152e;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .royal-acad-split { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,214 @@
+.royal-bento-section {
+  padding: 84px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.royal-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 230px;
+  gap: 18px;
+}
+
+.bento-span-feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento-span-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.bento-span-std {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.royal-bento-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--gold) 35%, var(--line));
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.royal-bento-photo {
+  width: 100%;
+  height: 100%;
+}
+
+.royal-bento-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(8, 15, 34, 0.12) 0%, rgba(8, 15, 34, 0.15) 45%, rgba(8, 15, 34, 0.9) 100%);
+  transition: opacity 300ms ease;
+}
+
+.royal-bento-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(8, 15, 34, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 190, 107, 0.5);
+  color: #f5dfaa;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.royal-bento-expand {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(229, 190, 107, 0.9);
+  color: #080f22;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 240ms ease;
+}
+
+.royal-bento-card:hover .royal-bento-expand {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.royal-bento-caption {
+  position: absolute;
+  inset-x: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 18px 20px;
+  color: #ffffff;
+  transform: translateY(4px);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royal-bento-card:hover .royal-bento-caption {
+  transform: translateY(0);
+}
+
+.royal-bento-caption h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.royal-bento-caption p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: rgba(247, 244, 236, 0.85);
+  line-height: 1.45;
+}
+
+.campus-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 10, 23, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.campus-modal {
+  position: relative;
+  width: min(680px, 100%);
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1.5px solid var(--gold);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  animation: curtainSpring 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.campus-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 190, 107, 0.5);
+  background: rgba(8, 15, 34, 0.82);
+  color: #f5dfaa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.campus-modal-image-wrap {
+  height: 360px;
+  width: 100%;
+}
+
+.campus-modal-copy {
+  padding: 24px;
+}
+
+.campus-modal-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.campus-modal-copy h3 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.campus-modal-copy p {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 1023px) {
+  .royal-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+  }
+}
+
+@media (max-width: 639px) {
+  .royal-bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+  }
+  .bento-span-feature,
+  .bento-span-wide,
+  .bento-span-std {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
